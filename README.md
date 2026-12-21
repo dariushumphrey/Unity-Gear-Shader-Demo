@@ -34,6 +34,37 @@ Exposed variables:
 
 <img width="5107" height="2380" alt="M_Voc_Shader" src="https://github.com/user-attachments/assets/c4d7bef4-5ae5-4911-b95c-d729360b4b23" />
 
+```csharp
+//From ShaderSwatchScript.cs
+
+public ShaderManagerScript manager;
+public Material shader;
+public Image previewColorOne, previewColorTwo, previewColorThree, previewColorFour, previewEmissiveColor;
+
+void Start()
+{
+    previewColorOne.color = shader.GetColor("Zone_01_Color");
+    previewColorTwo.color = shader.GetColor("Zone_02_Color");
+    previewColorThree.color = shader.GetColor("Zone_03_Color");
+    previewColorFour.color = shader.GetColor("Zone_04_Color");
+    previewEmissiveColor.color = shader.GetColor("Emission_Color");
+}
+
+public void SendShader()
+{
+    if(shader != manager.appliedShader || !manager.appliedShader)
+    {
+        manager.appliedShader = shader;
+        manager.ApplyShader();
+    }
+
+    else
+    {
+        Debug.Log("Gear already has this shader applied!");
+    }
+}
+```
+
 ## Auxiliary Systems
 * Shader Swatch - The color palette of each shader is displayed in a five-quadrant swatch:
 	* Zone 1 - Bottom 
