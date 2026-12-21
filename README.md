@@ -37,10 +37,6 @@ Exposed variables:
 ```csharp
 //From ShaderSwatchScript.cs
 
-public ShaderManagerScript manager;
-public Material shader;
-public Image previewColorOne, previewColorTwo, previewColorThree, previewColorFour, previewEmissiveColor;
-
 void Start()
 {
     previewColorOne.color = shader.GetColor("Zone_01_Color");
@@ -90,3 +86,46 @@ The color for each swatch quadrant is retrieved by getting the reference name fo
 # Explanation - Scope Indicator
 
 For the scope to indicate a weapon is low on ammunition, 50% of a weapon's full magazine size is saved as a value, rounded up to the nearest number. Every time a weapon fires, a check occurs to see if the current magazine is halfway depleted. If so, the scope material is swapped for another material. When the magazine capacity is fully restored, its default material is applied.
+
+```csharp
+//From AmmoIndicatorScript.cs
+
+void Start()
+{
+    StartCoroutine(InitializeDelay());
+}
+
+void Update()
+{
+    if(!lockout)
+    {
+        if (weapon.firing)
+        {
+            if (weapon.currentAmmo < halfPercent)
+            {
+                indicator.GetComponent<MeshRenderer>().material = lowAmmo;
+                lockout = true;
+            }
+        }
+    }
+        
+    else
+    {
+        if(weapon.currentAmmo >= weapon.ammoSize)
+        {
+            indicator.GetComponent<MeshRenderer>().material = defaultAmmo;
+            lockout = false;
+        }
+    }
+}
+
+IEnumerator InitializeDelay()
+{
+    yield return null;
+    fullAmmoReference = weapon.ammoSize;
+
+    halfPercent /= 100;
+    halfPercent *= fullAmmoReference;
+    halfPercent = Mathf.Round(halfPercent);
+}
+```
