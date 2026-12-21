@@ -81,7 +81,24 @@ public void ApplyShader()
 
 The color for each swatch quadrant is retrieved by getting the reference name for the zone color (Zone_0#_Color, Emission_Color).
 
-* Inspect Page - The Inspect Page, styled after Destiny 2's inspect page, features a soft vertical camera bob and a turntable to rotate an asset on the Y-axis while clicking and dragging. Unique to the Vision of Confluence for the demo, selecting certain shaders changes its weapon icon to match its drop source or rarity. 
+* Inspect Page - The Inspect Page, styled after Destiny 2's inspect page, features a soft vertical camera bob and a turntable to rotate an asset on the Y-axis while clicking and dragging. Unique to the Vision of Confluence for the demo, selecting certain shaders changes its weapon icon to match its drop source or rarity.
+
+<table>
+	<tr>
+	<td align="center"><img width="1920" height="1080" alt="image_006_0001" src="https://github.com/user-attachments/assets/66b19cae-ed87-495d-a676-9b0d915e3a98" width="600"/></td>
+	</tr>
+</table>
+
+<table>
+	<tr>
+	<td align="center"><img width="1920" height="2160" alt="image (13)" src="https://github.com/user-attachments/assets/f72c855f-31fe-4ae9-8bbb-17d9c799e8fc" width="280"/></td>
+	<td align="center"><img width="1920" height="2160" alt="image (15)" src="https://github.com/user-attachments/assets/d0e41ea5-8cad-4dcd-a22e-1907b2ec8a3f" width="280"/></td>
+	</tr>
+	<tr>
+	<td align="center"><img width="3840" height="3240" alt="image (18)" src="https://github.com/user-attachments/assets/5d8aaa8a-06d5-4a8f-aae2-f0a598187232" width="280"/></td>
+	<td align="center"><img width="3840" height="3240" alt="image (19)" src="https://github.com/user-attachments/assets/24996e34-97df-4059-ad95-33bb102d693f" width="280"/></td>
+	</tr>
+</table>
 
 # Explanation - Scope Indicator
 
