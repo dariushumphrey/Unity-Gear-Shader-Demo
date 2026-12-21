@@ -65,6 +65,16 @@ public void SendShader()
 }
 ```
 
+```csharp
+//From ShaderManagerScript.cs
+
+public void ApplyShader()
+{
+    asset.GetComponent<MeshRenderer>().material = appliedShader;
+    activeShaderNoticeText.text = "Current Shader: " + appliedShader.name;
+}
+```
+
 ## Auxiliary Systems
 * Shader Swatch - The color palette of each shader is displayed in a five-quadrant swatch:
 	* Zone 1 - Bottom 
